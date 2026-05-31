@@ -70,5 +70,5 @@
 <script setup>
 import { useAppShell } from '../composables/useAppShell';
 
-const { currentUser, themeMode, isLoggedIn, isConsoleAllowed, userAvatar, unreadMessageCount, unreadChatCount, prefixStyle, toggleTheme, logout, goMessageCenter, goChatCenter, goSettingsCenter } = useAppShell();
+const { currentUser, themeMode, isLoggedIn, isConso1leAllowed, userAvatar, unreadMessageCount, unreadChatCount, prefixStyle, toggleTheme, logout, goMessageCenter, goChatCenter, goSettingsCenter } = useAppShell();
 </script>
