@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理模块</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+        body {
+            margin: 0;
+            font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: #f5f7fb;
+            color: #1b1f2a;
+        }
+        header {
+            background: #1f2937;
+            color: #fff;
+            padding: 16px 24px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        main {
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 0 16px 32px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .module {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px 16px;
+            background: #f9fafb;
+        }
+        .module h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+        .module p {
+            margin: 0;
+            font-size: 13px;
+            color: #4b5563;
+        }
+        .note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>管理模块</h1>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2 style="margin: 0 0 8px; font-size: 18px;">管理功能入口</h2>
+            <p style="margin: 0; color: #4b5563;">此页面已由 Node 服务器直接提供，可通过服务器地址访问。</p>
+
+            <div class="grid">
+                <div class="module">
+                    <h3>审核中心</h3>
+                    <p>内容审核、关键词过滤、违规提醒。</p>
+                </div>
+                <div class="module">
+                    <h3>公告与通知</h3>
+                    <p>发布公告、维护动态、平台通知。</p>
+                </div>
+                <div class="module">
+                    <h3>用户管理</h3>
+                    <p>禁言、角色管理、权限分配。</p>
+                </div>
+                <div class="module">
+                    <h3>数据巡检</h3>
+                    <p>异常访问与安全巡检概览。</p>
+                </div>
+            </div>
+
+            <div class="note">访问地址示例：<a href="/admin">http://localhost:3000/admin</a></div>
+        </div>
+    </main>
+</body>
+
+</html>
