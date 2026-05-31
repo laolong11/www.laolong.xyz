@@ -1,1 +1,3 @@
-node_modules
+# Ignore installed dependencies and local environment config
+node_modules/
+*.env
