@@ -32,7 +32,7 @@
 
 #### 注意事项
 
-## 1) 项目全景（先理解再改）
+## 1) 项目全景
 - 这是一个迁移中的混合架构：Vue 3 SPA 作为壳层，仍依赖大量旧静态脚本与资源。
 - 前端主入口在 `src/main.js` 与 `src/App.vue`，其中 `App.vue` 会按顺序注入 legacy 脚本（jQuery/APlayer/live2d 等）。
 - `vite.config.ts` 含自定义插件 `copyLegacyStaticDirs`，构建后会把 `js/`、`img/`、`banniang/`、`tinymce/` 复制到 `dist/`；新增 legacy 资源时需同步维护该列表。
@@ -51,18 +51,18 @@
 - 不要手写一次性 SQL 迁移文件替代 `init.js` 既有迁移策略，除非任务明确要求。
 - 用户密码使用 `bcrypt`（注册见 `server/routes/auth/register.js`，登录见 `server/routes/user/login.js`）。
 
-## 4) 本地开发工作流（常用命令）
+## 4) 本地开发工作流
 - 前端（仓库根目录）：`npm install` → `npm run dev`（Vite 默认 5173）。
 - 前端构建验证：`npm run build` → `npm run preview`。
 - 后端（`server/`）：`npm install` → `npm run dev`（Node 直接运行 `server.js`，默认 3000）。
 - 测试数据：在 `server/` 执行 `npm run generate-test-data`，或导入 `server/data/test_data.sql`。
 
-## 5) 代码改动偏好（本仓库特有）
+## 5) 代码改动偏好
 - 保持“渐进迁移”思路：优先在 Vue 层封装与复用，不要随意改动 legacy 全局脚本加载顺序。
 - 若新增静态资源引用，优先放在已有 legacy 目录并确认 Vite 构建复制逻辑覆盖。
 - 新增后端接口时保持现有风格：`Router` 分文件、`try/catch + next(error)`、中文业务报错消息。
 - WebSocket 事件广播通过 `req.app.get('broadcast')` / `app.set('broadcast', fn)` 体系（见 `server/server.js` 与通知相关工具）。
 
-## 6) 提交前自检（最小集合）
+## 6) 提交前自检
 - 至少分别启动前端与后端，验证登录、帖子列表或发帖链路没有被破坏。
 - 若改了线程/用户相关接口，检查 `authRequired`、字段长度限制（如标题 50、摘要 100）与返回 JSON 结构是否保持兼容。
